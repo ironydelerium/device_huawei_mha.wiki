@@ -83,6 +83,10 @@ ioctl(hifi_fd, HIFI_MISC_IOCTL_USBAUDIO, &ioctl_buffer);
 close(hifi_fd);
 ```
 
+I made the presumption of `USBAUDIO_USB_POWER_RESUME`, since:
+* There are only 2 choices.
+* The choice of `USBAUDIO_QUERY_INFO` didn't make sense based on the dmesg output. If it had been USBAUDIO_QUERY_INFO, then the code path would have dropped a message `controller state <number>` in the output of dmesg, which wasn't there.
+
 That's only one of the calls, of course. I have yet to finish decoding the other 2 that are made.
 
 ----
