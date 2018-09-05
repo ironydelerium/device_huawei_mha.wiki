@@ -87,7 +87,26 @@ I made the presumption of `USBAUDIO_USB_POWER_RESUME`, since:
 * There are only 2 choices.
 * The choice of `USBAUDIO_QUERY_INFO` didn't make sense based on the dmesg output. If it had been USBAUDIO_QUERY_INFO, then the code path would have dropped a message `controller state <number>` in the output of dmesg, which wasn't there.
 
-That's only one of the calls, of course. I have yet to finish decoding the other 2 that are made.
+## /dev/hi6402_hifi_misc
+
+There's only one ioctl call implemented here:
+
+```
+// Handled ioctls from kernel/drivers/hisi/hi64xx_dsp/hi64xx_hifi_misc.c
+#define HI6402_HIFI_MISC_IOCTL_SYNCMSG _IORW('A', 0x91, struct misc_io_sync_param)
+```
+
+The structure is the same as defined above, with a pair of in/out pointers and buffer lengths, stored as upper and lower halves of the actual pointer value.
+
+Tracing through `hi64xx_hifi_misc_ioctl`, handling that call, the `in` pointer on misc_io_sync_param appears to point at a buffer opening with a `__u16` type value sourced from `kernel/drivers/hisi/hi64xx_dsp/hi64xx_hifi_interface.h`.
+
+Need to figure out the contents of the buffer, and which calls are invoked here.
+
+----
+
+One decoded.
+One partially decoded.
+The other, not yet.
 
 ----
 
